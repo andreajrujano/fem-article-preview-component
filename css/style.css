@@ -113,7 +113,9 @@ body {
   max-width: 20.4375rem;
   border-radius: 10px;
   overflow: hidden;
-  background-color: var(--color-white)
+  background-color: var(--color-white);
+  /* Spec: X 0, Y 40, blur 40, spread -10, #C9D5E1 al 50% */
+  box-shadow: 0 2.5rem 2.5rem -0.625rem rgb(201 213 225 / 0.5);
 }
 
 .card__image {
@@ -155,6 +157,7 @@ body {
 
 .card__author {
   display: flex;
+  align-items: center;      /* nombre y fecha centrados respecto al avatar */
   gap: 1rem;
 }
 
