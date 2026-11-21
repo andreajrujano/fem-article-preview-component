@@ -42,6 +42,10 @@ ul, ol {
 
 body {
   font-family: var(--font-family);
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  background-color: var(--color-grey-200);
 }
 
 /* -------------------- */
