@@ -96,3 +96,25 @@ body {
 /* -------------------- */
 /* Components           */
 /* -------------------- */
+
+.card {
+  display: flex;
+  flex-direction: column;
+}
+
+.card__footer {
+  display: flex;
+}
+
+.share__menu {
+  background-color: var(--color-grey-900);
+}
+.share__list {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.share__list a {
+  display: block;
+}
