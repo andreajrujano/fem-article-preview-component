@@ -41,5 +41,58 @@ ul, ol {
 /* -------------------- */
 
 body {
-  font-family: system-ui, sans-serif;
+  font-family: var(--font-family);
 }
+
+/* -------------------- */
+/* Utilities: Text Presets */
+/* -------------------- */
+
+.text-preset-1 {
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-20);
+  line-height: var(--line-height-130);
+  letter-spacing: var(--letter-spacing-025);
+}
+
+.text-preset-2-medium {
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-13);
+  line-height: var(--line-height-140);
+  letter-spacing: var(--letter-spacing-012);
+}
+
+.text-preset-2-bold {
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-13);
+  line-height: var(--line-height-140);
+  letter-spacing: var(--letter-spacing-012);
+}
+
+.text-preset-3 {
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-13);
+  line-height: var(--line-height-140);
+  letter-spacing: var(--letter-spacing-wide);
+  text-transform: uppercase;
+}
+
+/* -------------------- */
+/* Utilities: Colors    */
+/* -------------------- */
+
+.text-white    { color: var(--color-white); }
+.text-grey-900 { color: var(--color-grey-900); }
+.text-grey-500 { color: var(--color-grey-500); }
+.text-grey-400 { color: var(--color-grey-400); }
+.text-grey-200 { color: var(--color-grey-200); }
+
+.bg-white    { background-color: var(--color-white); }
+.bg-grey-900 { background-color: var(--color-grey-900); }
+.bg-grey-500 { background-color: var(--color-grey-500); }
+.bg-grey-400 { background-color: var(--color-grey-400); }
+.bg-grey-200 { background-color: var(--color-grey-200); }
+
+/* -------------------- */
+/* Components           */
+/* -------------------- */

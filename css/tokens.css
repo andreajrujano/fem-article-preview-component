@@ -1,0 +1,34 @@
+/* -------------------- */
+/* Design Tokens        */
+/* (primitives)         */
+/* -------------------- */
+
+:root {
+  /* ---------- Colors ---------- */
+  --color-white: hsl(0, 100%, 100%);    /* #FFFFFF */
+
+  --color-grey-900: hsl(217, 19%, 35%); /* #48556A */
+  --color-grey-500: hsl(214, 17%, 51%); /* #6E8098 */
+  --color-grey-400: hsl(212, 23%, 69%); /* #9DAEC2 */
+  --color-grey-200: hsl(210, 46%, 95%); /* #ECF2F8 */
+
+  /* ---------- Font family ---------- */
+  --font-family: "Manrope", sans-serif;
+
+  /* ---------- Font weight ---------- */
+  --font-weight-medium: 500;
+  --font-weight-bold: 700;
+
+  /* ---------- Font size ---------- */
+  --font-size-20: 1.25rem;    /* 20px */
+  --font-size-13: 0.8125rem;  /* 13px */
+
+  /* ---------- Line height ---------- */
+  --line-height-130: 1.3;
+  --line-height-140: 1.4;
+
+  /* ---------- Letter spacing ---------- */
+  --letter-spacing-025: 0.25px;
+  --letter-spacing-012: 0.12px;
+  --letter-spacing-wide: 0.25em; /* 25% */
+}
