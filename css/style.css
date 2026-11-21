@@ -217,3 +217,48 @@ body {
 .share__list a {
   display: block;
 }
+
+/* -------------------- */
+/* Tablet → desktop     */
+/* -------------------- */
+
+/*
+  Todos los clamp interpolan entre 768px y 1440px de viewport:
+    clamp(mín, intercepto + pendiente·vw, máx)
+    pendiente  = (valor1440 − valor768) / (1440 − 768)
+    intercepto = valor768 − pendiente · 768
+
+  Ancho de la card:      608px → 730px
+  Gap imagen ↔ texto:     32px →  40px
+  Padding vertical:       41px →  30px  (decrece: la pendiente es negativa)
+  Ancho del contenido:   347px → 405px  (texto + padding derecho; el gap va fuera)
+  Imagen (lo que sobra): 229px → 285px
+*/
+@media (min-width: 48em) {         /* 768px */
+  .card {
+    /* el token también lo usa el inset del panel de compartir, así siguen sincronizados */
+    --card-padding-bottom: clamp(1.875rem, 3.3482rem - 1.6369vw, 2.5625rem);  /* 41px → 30px */
+
+    width: clamp(38rem, 29.2857rem + 18.1548vw, 45.625rem);  /* 608px → 730px */
+    max-width: none;               /* anula el máximo de mobile (327px) */
+    flex-direction: row;           /* imagen a la izquierda, contenido a la derecha */
+    gap: clamp(2rem, 1.4286rem + 1.1905vw, 2.5rem);           /* 32px → 40px entre imagen y contenido */
+  }
+
+  .card__image {
+    width: auto;                   /* quita el 100% de mobile: si no, ocupa toda la fila */
+    height: auto;                  /* quita los 200px de mobile: flex la estira al alto de la card (align-items: stretch) */
+    flex: 1;                       /* la imagen toma el ancho que sobra */
+    min-width: 0;                  /* permite que se encoja por debajo del ancho natural de la foto */
+    object-position: left center;
+  }
+
+  /* El texto necesita un ancho definido para que la imagen sepa cuánto sobra: 347px → 405px */
+  .card__content {
+    flex: 0 0 clamp(21.6875rem, 17.5446rem + 8.631vw, 25.3125rem);
+    gap: 1.5rem;                   /* header ↔ footer: 24px en tablet y desktop */
+    padding-top: var(--card-padding-bottom);  /* mismo valor arriba y abajo: contenido centrado */
+    padding-left: 0;               /* la separación con la imagen ya la da el gap de la card */
+    padding-right: 2.5rem;         /* 40px: el texto queda en 307px (tablet) → 365px (desktop) */
+  }
+}
