@@ -102,6 +102,10 @@ body {
 /* -------------------- */
 
 .card {
+  /* Tokens del componente: los usan .card__content (padding) y .share__menu (inset) */
+  --card-padding-inline: 1.875rem;  /* 30px */
+  --card-padding-bottom: 1.125rem;  /* 18px */
+
   display: flex;
   flex-direction: column;
   gap: 2rem;
@@ -123,8 +127,8 @@ body {
   display: flex;
   flex-direction: column;
   gap: 4rem;
-  padding-inline: 1.875rem;
-  padding-bottom: 1.125rem;
+  padding-inline: var(--card-padding-inline);
+  padding-bottom: var(--card-padding-bottom);
 }
 
 .card__header {
@@ -138,6 +142,7 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;      /* el botón centrado verticalmente con el autor */
+  position: relative;
 }
 
 .card__avatar {
@@ -163,6 +168,8 @@ body {
   background-color: var(--color-grey-200);
   color: var(--color-grey-500);  /* el SVG lo hereda vía fill="currentColor" */
   cursor: pointer;
+  position: relative;
+  z-index: 1;
 }
 
 .share__button:focus-visible {
@@ -176,8 +183,22 @@ body {
   color: var(--color-white);
 }
 
+@media (hover: hover) {
+  .share__button:hover {
+    background-color: var(--color-grey-500);
+    color: var(--color-white);
+  }
+}
+
 .share__menu {
   background-color: var(--color-grey-900);
+  position: absolute;
+  /* valores negativos: atraviesa el padding de .card__content hasta los bordes de la card */
+  inset: calc(-1 * var(--card-padding-bottom)) calc(-1 * var(--card-padding-inline));
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding-inline: var(--card-padding-inline);
 }
 
 .share__menu[hidden] {
