@@ -14,17 +14,21 @@
 <body>
 <main>
     <article class="card">
-      <img src="./images/drawers.jpg" alt="">
-      <div>
-        <h1>Shift the overall look and feel by adding these wonderful touches to furniture in your home</h1>
+      <img class="card__image" src="./images/drawers.jpg" alt="">
+      <div class="card__content">
+        <div class="card__header">
+          <h1>Shift the overall look and feel by adding these wonderful touches to furniture in your home</h1>
 
-        <p>Ever been in a room and felt like something was missing? Perhaps it felt slightly bare and uninviting.
-          I’ve got some simple tips to help you make any room feel complete. </p>
+          <p>Ever been in a room and felt like something was missing? Perhaps it felt slightly bare and uninviting.
+            I’ve got some simple tips to help you make any room feel complete. </p>
+        </div>
         <footer class="card__footer">
-          <img class="card__avatar" src="./images/avatar-michelle.jpg" alt="" width="40" height="40">
-          <div>
-            <p>Michelle Appleton</p>
-            <time datetime="2020-06-28">28 Jun 2020</time>
+          <div class="card__author">
+            <img class="card__avatar" src="./images/avatar-michelle.jpg" alt="" width="40" height="40">
+            <div>
+              <p>Michelle Appleton</p>
+              <time datetime="2020-06-28">28 Jun 2020</time>
+            </div>
           </div>
           <div>
             <button type="button"
@@ -34,7 +38,7 @@
               </svg>
             </button>
 
-            <div class="share__menu" id="share-menu">
+            <div class="share__menu" id="share-menu" hidden>
               <p>Share</p>
               <ul class="share__list">
                 <li><a href="#" aria-label="Share on Facebook"><img src="./images/icon-facebook.svg" alt=""></a></li>
