@@ -106,6 +106,14 @@ body {
   display: flex;
 }
 
+.card__avatar {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;           /* dentro del flex del footer, que no se aplaste */
+}
+
 .share__menu {
   background-color: var(--color-grey-900);
 }
