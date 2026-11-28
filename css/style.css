@@ -236,13 +236,13 @@ body {
 */
 @media (min-width: 48em) {         /* 768px */
   .card {
-    /* el token también lo usa el inset del panel de compartir, así siguen sincronizados */
     --card-padding-bottom: clamp(1.875rem, 3.3482rem - 1.6369vw, 2.5625rem);  /* 41px → 30px */
 
     width: clamp(38rem, 29.2857rem + 18.1548vw, 45.625rem);  /* 608px → 730px */
     max-width: none;               /* anula el máximo de mobile (327px) */
     flex-direction: row;           /* imagen a la izquierda, contenido a la derecha */
     gap: clamp(2rem, 1.4286rem + 1.1905vw, 2.5rem);           /* 32px → 40px entre imagen y contenido */
+    overflow: visible;             /* si no, recortaría el tooltip, que sale por encima de la card */
   }
 
   .card__image {
@@ -251,6 +251,7 @@ body {
     flex: 1;                       /* la imagen toma el ancho que sobra */
     min-width: 0;                  /* permite que se encoja por debajo del ancho natural de la foto */
     object-position: left center;
+    border-radius: 10px 0 0 10px;  /* sin overflow: hidden, la imagen redondea sus propias esquinas izquierdas */
   }
 
   /* El texto necesita un ancho definido para que la imagen sepa cuánto sobra: 347px → 405px */
@@ -260,5 +261,44 @@ body {
     padding-top: var(--card-padding-bottom);  /* mismo valor arriba y abajo: contenido centrado */
     padding-left: 0;               /* la separación con la imagen ya la da el gap de la card */
     padding-right: 2.5rem;         /* 40px: el texto queda en 307px (tablet) → 365px (desktop) */
+  }
+
+  /* ---------- Panel de compartir como tooltip ---------- */
+
+  /* La referencia de posición pasa del footer al contenedor del botón */
+  .card__footer {
+    position: static;
+  }
+
+  .share {
+    position: relative;
+  }
+
+  /*
+    Spec Figma: 248 × 67 en total (caja + triángulo), padding 18px / 38px.
+    El ancho sale del contenido; el alto de la caja es 18 + 20 (íconos) + 18 = 56px,
+    y los 11–12px restantes son el triángulo.
+  */
+  .share__menu {
+    inset: auto;                   /* anula el inset negativo de mobile */
+    bottom: calc(100% + 1.25rem);  /* encima del botón: 12px de triángulo + 8px de aire */
+    left: 50%;
+    transform: translateX(-50%);   /* centrado: retrocede la mitad de su propio ancho */
+    width: max-content;            /* un absoluto dentro de un contenedor de 32px se encogería */
+    padding: 1.125rem 2.375rem;    /* 18px / 38px */
+    border-radius: 10px;
+    box-shadow: 0 0.625rem 0.625rem rgb(201 213 225 / 0.5);
+  }
+
+  /* Triángulo: un elemento de 0×0 con bordes gruesos; solo el de arriba tiene color */
+  .share__menu::after {
+    content: "";
+    position: absolute;
+    top: 100%;                     /* pegado al borde inferior de la caja */
+    left: 50%;
+    transform: translateX(-50%);
+    border: 0.75rem solid transparent;             /* 24px de ancho en total */
+    border-top-color: var(--color-grey-900);       /* 12px de alto, apuntando hacia abajo */
+    border-bottom-width: 0;
   }
 }
